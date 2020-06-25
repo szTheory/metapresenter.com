@@ -1,24 +1,24 @@
 import graphql from "graphql.js";
 
-export const setupStargazerCounters = function() {
+export const setupStargazerCounters = function () {
   stargazersCount()
-    .then(function(stargazersCount) {
-      $(".stargazers-count").each(function() {
+    .then(function (stargazersCount) {
+      $(".stargazers-count").each(function () {
         $(this).text(stargazersCount);
       });
     })
-    .catch(function() {});
+    .catch(function () {});
 };
 
 function stargazersCount() {
   // API key with public access only (no scopes enabled)
-  const token = "REDACTED_GITHUB_TOKEN";
+  const token = " REDACTED_GITHUB_TOKEN";
 
   var graph = graphql("https://api.github.com/graphql", {
     headers: {
-      Authorization: "token " + token
+      Authorization: "token " + token,
     },
-    asJSON: true
+    asJSON: true,
   });
 
   return graph(`
@@ -31,13 +31,13 @@ function stargazersCount() {
     }
   `)({
     name: "meta_presenter",
-    owner: "szTheory"
+    owner: "szTheory",
   })
-    .then(function(response) {
+    .then(function (response) {
       // console.log(response);
       return response.repository.stargazers.totalCount;
     })
-    .catch(function(error) {
+    .catch(function (error) {
       console.log(error);
       return -1;
     });
