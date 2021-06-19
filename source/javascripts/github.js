@@ -12,7 +12,7 @@ export const setupStargazerCounters = function () {
 
 function stargazersCount() {
   // API key with public access only (no scopes enabled)
-  const token = " REDACTED_GITHUB_TOKEN";
+  const token = "REDACTED_GITHUB_TOKEN";
 
   var graph = graphql("https://api.github.com/graphql", {
     headers: {
