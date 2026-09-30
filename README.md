@@ -1,39 +1,21 @@
 # MetaPresenter.com
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/771bf805-4196-47d8-9da1-9017d800c403/deploy-status)](https://app.netlify.com/sites/metapresenter/deploys)
+[![Deploy to GitHub Pages](https://github.com/szTheory/metapresenter.com/actions/workflows/pages.yml/badge.svg)](https://github.com/szTheory/metapresenter.com/actions/workflows/pages.yml)
 
-[Website](https://metapresenter.com) for the [Ruby gem meta_presenter](https://github.com/szTheory/meta_presenter). Built with Middleman for SSG, Webpack for asset build, deployed to Netlify, using DatoCMS for content. MIT license.
+Static website for the [MetaPresenter Ruby gem](https://github.com/szTheory/meta_presenter), published at [sztheory.github.io/metapresenter.com](https://sztheory.github.io/metapresenter.com/).
 
-![screenshot-mobile-metapresentercom](https://user-images.githubusercontent.com/28652/50569999-16a08080-0d46-11e9-9e6a-7c89003b6e33.jpeg)
+## Publishing
 
-## Development Instructions
+GitHub Actions deploys the contents of `site/` to GitHub Pages whenever changes to that directory or the Pages workflow reach `master`. You can also start a deployment from the Actions tab with **Run workflow**. The published files are plain HTML, CSS, and images; deployment needs no Ruby, Node, or CMS credentials.
 
-1. Clone the git repository then `cd` into the project directory
+The page was restored from the Wayback Machine capture dated 2025-08-04. The original Middleman source is retained in `source/` for reference. That app reads copy from DatoCMS, and its credentials and content export are not in this repository, so the archived static page is the editable publishing source.
 
-2. Start the Middleman server from the command line \$ `middleman server`
+To edit the live page, update `site/index.html`, `site/assets/application.css`, or the assets in `site/images/`, then push to `master`.
 
-3. Navigate to http://localhost:4567 in your browser
+## Original Middleman source
 
-## Build command for deploy
+The legacy source app was built with Middleman and Webpack, deployed through Netlify, and used DatoCMS for content. Its old local development instructions and dependencies are preserved in the repository history; the current Pages workflow does not build that app.
 
-```bash
-gem install bundler -v '2.0.2' && middleman build --verbose
-```
+## License
 
-## TODO (Important)
-
-- Hover states on buttons
-- Rails and Github logos are getting distorted
-- Align the mobile menu with the Invision mockup
-- Spell check site
-- Test in different browsers, on mobile too (IE, FF, Chrome, Safari)
-
-## TODO (Nice to have)
-
-- Read current version number in the footer from the Rubygems repo using their API
-- Move all remaining hardcoded copy to DatoCMS (or move from DatoCMS to inline?)
-- Add parallax effects
-- Use the new CSS image set attribute to only load mobile assets on mobile version (reduce load time)
-- Add explanatory paragraphs next to each step on instructions section
-- Instructions section two-column styling for lg/xl screens
-- Point the "Learn More" anchors from the instructions section to relevant parts of /readme
+MIT. See [LICENSE](LICENSE).

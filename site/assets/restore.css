@@ -1,0 +1,11 @@
+/* The legacy Bootstrap collapse JavaScript was replaced by a native checkbox. */
+@media (max-width: 991.98px) {
+  #navbarToggle:checked ~ #navbarNav {
+    display: block;
+  }
+
+  #navbarToggle:focus-visible + .navbar-toggler {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
